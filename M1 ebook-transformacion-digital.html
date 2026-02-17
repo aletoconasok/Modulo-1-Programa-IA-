@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tecnología & Liderazgo — Módulo Introductorio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #faf8f4;
+    --cream: #f2ede3;
+    --accent: #c8372d;
+    --muted: #8a857a;
+    --border: #ddd8ce;
+    --gold: #b8972a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-left {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 64px 56px;
+    position: relative;
+  }
+
+  .cover-left::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 59px,
+      rgba(255,255,255,0.03) 60px
+    );
+  }
+
+  .cover-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    line-height: 1;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    user-select: none;
+  }
+
+  .cover-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    line-height: 1.1;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 32px;
+  }
+
+  .cover-title em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .cover-line {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 28px;
+  }
+
+  .cover-subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+    max-width: 320px;
+  }
+
+  .cover-right {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px 56px;
+  }
+
+  .cover-toc-title {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .toc-list {
+    list-style: none;
+    flex: 1;
+  }
+
+  .toc-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .toc-list li:hover { color: var(--accent); }
+
+  .toc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 24px;
+    font-style: italic;
+  }
+
+  .toc-text {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cover-footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+  }
+
+  .cover-footer-year {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── CHAPTER ── */
+  .chapter {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 96px 48px;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .ch-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .ch-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .ch-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .ch-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--cream);
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+  }
+
+  .ch-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .ch-subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 48px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .ch-body {
+    font-size: 16px;
+    color: #2a2a2a;
+    line-height: 1.85;
+  }
+
+  .ch-body p { margin-bottom: 20px; }
+
+  .ch-body strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* CALLOUT */
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 20px 28px;
+    margin: 40px 0;
+    background: var(--cream);
+  }
+
+  .callout p {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    line-height: 1.5;
+    font-style: italic;
+    margin: 0 !important;
+    color: var(--ink);
+  }
+
+  /* KEY IDEA */
+  .key-idea {
+    background: var(--ink);
+    color: #fff;
+    padding: 40px 48px;
+    margin: 48px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .key-idea::before {
+    content: '→';
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    color: rgba(255,255,255,0.05);
+    font-family: serif;
+  }
+
+  .key-idea-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .key-idea p {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 0 !important;
+  }
+
+  /* SIGNALS LIST */
+  .signals {
+    margin: 32px 0;
+    border: 1px solid var(--border);
+  }
+
+  .signals-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+  }
+
+  .signals ul {
+    list-style: none;
+    padding: 8px 0;
+  }
+
+  .signals ul li {
+    padding: 10px 24px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  .signals ul li:last-child { border-bottom: none; }
+
+  .signals ul li::before {
+    content: '—';
+    color: var(--accent);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    margin: 32px 0;
+    background: var(--cream);
+    padding: 28px 32px;
+    border: 1px solid var(--border);
+  }
+
+  .checklist-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .checklist ul { list-style: none; }
+
+  .checklist ul li {
+    padding: 8px 0;
+    font-size: 15px;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+  }
+
+  .checklist ul li:last-child { border-bottom: none; }
+
+  .checklist ul li::before {
+    content: '□';
+    color: var(--muted);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* EXERCISE */
+  .exercise {
+    border-top: 2px solid var(--ink);
+    padding-top: 28px;
+    margin-top: 40px;
+  }
+
+  .exercise-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .exercise p {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 10px !important;
+  }
+
+  /* TIMELINE (for chapter 6) */
+  .timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    margin: 40px 0;
+    border: 1px solid var(--border);
+  }
+
+  .timeline-item {
+    background: var(--paper);
+    padding: 28px 24px;
+  }
+
+  .timeline-period {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* DIVIDER */
+  .part-divider {
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    padding: 80px 48px;
+  }
+
+  .part-divider-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    line-height: 1;
+    color: rgba(255,255,255,0.08);
+    margin-bottom: 16px;
+  }
+
+  .part-divider-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .part-divider-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* FOOTER */
+  .ebook-footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 48px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .ebook-footer strong {
+    color: #fff;
+    font-weight: 400;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* NAVIGATION DOTS */
+  .nav-dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-dot.active {
+    background: var(--accent);
+    transform: scale(1.5);
+  }
+
+  @media (max-width: 768px) {
+    .cover { grid-template-columns: 1fr; }
+    .cover-right { display: none; }
+    .cover-left { padding: 48px 32px; min-height: 100vh; justify-content: center; }
+    .cover-title { font-size: 36px; }
+    .cover-number { font-size: 120px; }
+    .chapter { padding: 64px 28px; }
+    .ch-title { font-size: 28px; }
+    .timeline { grid-template-columns: 1fr; }
+    .nav-dots { display: none; }
+    .key-idea { padding: 32px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- COVER -->
+<section class="cover" id="section-cover">
+  <div class="cover-left">
+    <div class="cover-number">01</div>
+    <div class="cover-label">Módulo Introductorio</div>
+    <h1 class="cover-title">Tecnología<br>& <em>Liderazgo</em><br>Estratégico</h1>
+    <div class="cover-line"></div>
+    <p class="cover-subtitle">14 cápsulas para directivos que quieren gobernar la transformación digital con criterio.</p>
+  </div>
+  <div class="cover-right">
+    <div>
+      <p class="cover-toc-title">Contenido</p>
+      <ul class="toc-list">
+        <li onclick="scrollTo('ch1')"><span class="toc-num">01</span><span class="toc-text">La evolución de la tecnología: del soporte a la estrategia</span></li>
+        <li onclick="scrollTo('ch2')"><span class="toc-num">02</span><span class="toc-text">El cambio ya no es gradual</span></li>
+        <li onclick="scrollTo('ch3')"><span class="toc-num">03</span><span class="toc-text">El quiebre real: la incertidumbre no es tecnológica</span></li>
+        <li onclick="scrollTo('ch4')"><span class="toc-num">04</span><span class="toc-text">Por qué fracasan los proyectos tecnológicos</span></li>
+        <li onclick="scrollTo('ch5')"><span class="toc-num">05</span><span class="toc-text">Transformar no es comprar software</span></li>
+        <li onclick="scrollTo('ch6')"><span class="toc-num">06</span><span class="toc-text">Para qué implementar tecnología hoy</span></li>
+        <li onclick="scrollTo('ch7')"><span class="toc-num">07–08</span><span class="toc-text">Cómo empezar: antes del camino, el mapa</span></li>
+        <li onclick="scrollTo('ch9')"><span class="toc-num">09</span><span class="toc-text">Sistematizar: ordenar antes de digitalizar</span></li>
+        <li onclick="scrollTo('ch10')"><span class="toc-num">10</span><span class="toc-text">Digitalización: la información como activo</span></li>
+        <li onclick="scrollTo('ch11')"><span class="toc-num">11</span><span class="toc-text">Automatización: velocidad con sentido</span></li>
+        <li onclick="scrollTo('ch12')"><span class="toc-num">12</span><span class="toc-text">Transformación digital: cuando cambia el negocio</span></li>
+        <li onclick="scrollTo('ch13')"><span class="toc-num">13</span><span class="toc-text">Impacto real de la transformación digital</span></li>
+        <li onclick="scrollTo('ch14')"><span class="toc-num">14</span><span class="toc-text">La tecnología como espejo del liderazgo</span></li>
+      </ul>
+    </div>
+    <div class="cover-footer">
+      <span class="cover-footer-brand">Liderazgo Digital</span>
+      <span class="cover-footer-year">2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 1 -->
+<article class="chapter" id="ch1">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 01</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Contexto</span>
+  </div>
+  <h2 class="ch-title">La evolución de la tecnología</h2>
+  <p class="ch-subtitle">Del soporte a la estrategia</p>
+  <div class="ch-body">
+    <p>Durante muchos años, la tecnología tuvo un rol claro dentro de las empresas: <strong>acompañar la operación</strong>. Estaba ahí para ayudar, para ordenar, para hacer más eficiente el trabajo diario. No definía el negocio. No marcaba la estrategia. Simplemente hacía que las cosas funcionaran mejor.</p>
+    <p>En ese contexto, los sistemas se implementaban para facturación, contabilidad, stock, sueldos y administración básica. Mientras tanto, el negocio se pensaba por otro lado: clientes, ventas, precios, costos, competencia. Había una separación clara.</p>
+    <div class="callout">
+      <p>"El negocio definía qué hacer. La tecnología ayudaba a hacerlo mejor. Por eso, delegar tecnología era lógico."</p>
+    </div>
+    <p>Muchas empresas todavía muestran señales de este modelo: "Eso lo ve sistemas" aparece en reuniones de dirección; la tecnología se evalúa solo por costo; IT se mide únicamente porque los sistemas no se caigan. Nada de esto implica mala gestión. Simplemente refleja un paradigma que fue válido.</p>
+    <div class="signals">
+      <p class="signals-title">Errores al sostener este modelo hoy</p>
+      <ul>
+        <li>Pensar que "si antes funcionó, siempre va a funcionar"</li>
+        <li>Confundir digitalizar con modernizar</li>
+        <li>Ver la tecnología solo como un gasto</li>
+        <li>Creer que la tecnología es neutral</li>
+      </ul>
+    </div>
+    <p>Hoy, la tecnología <strong>ya no es neutra</strong>. Puede habilitar o limitar lo que una empresa puede hacer.</p>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>Antes, la tecnología mejoraba lo que ya existía. Por eso se delegaba y funcionaba. Hoy ese modelo queda corto, porque la tecnología pasó a influir directamente en el negocio.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 2 -->
+<article class="chapter" id="ch2">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 02</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Velocidad</span>
+  </div>
+  <h2 class="ch-title">El cambio ya no es gradual</h2>
+  <p class="ch-subtitle">Aceleración permanente</p>
+  <div class="ch-body">
+    <p>Lo que cambió no fue solo la tecnología. Cambió el mundo. La pandemia marcó un punto de quiebre que atravesó cómo trabajamos, cómo consumimos, cómo nos comunicamos y cómo tomamos decisiones. La tecnología fue el medio, pero el cambio fue social, organizacional y cultural.</p>
+    <p>Antes de la pandemia, los cambios eran progresivos, previsibles, planificables a varios años. Después: el cambio es continuo, los ciclos se acortaron, y la estabilidad dejó de ser la norma. Hoy, decisiones que antes se revisaban cada 2 o 3 años se ajustan en semanas.</p>
+    <div class="callout">
+      <p>"La Inteligencia Artificial no acelera solo tareas, acelera decisiones, expectativas y ciclos de cambio. Nunca antes una tecnología se difundió tan rápido con tanto impacto transversal."</p>
+    </div>
+    <p>La velocidad impacta en tres niveles simultáneos. La <strong>estrategia</strong>: lo que ofrecemos y cómo competimos cambia constantemente. La <strong>organización</strong>: cómo trabajamos y qué tan rápido podemos adaptarnos. La <strong>cultura</strong>: qué toleramos, qué aprendemos, qué descartamos. Cuando estas tres capas no se mueven juntas, la empresa entra en tensión.</p>
+    <div class="checklist">
+      <p class="checklist-title">Para gobernar mejor este nuevo ritmo</p>
+      <ul>
+        <li>Definir un ritmo claro de revisión estratégica (mensual, bimestral o trimestral)</li>
+        <li>Establecer espacios de prueba pequeña antes de escalar</li>
+        <li>Definir criterios explícitos para decir "esto no ahora"</li>
+      </ul>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>Hoy, liderar no es frenar el cambio, es entenderlo, ordenarlo y decidir cómo y cuándo adaptarse.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 3 -->
+<article class="chapter" id="ch3">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 03</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Incertidumbre</span>
+  </div>
+  <h2 class="ch-title">El quiebre real</h2>
+  <p class="ch-subtitle">La incertidumbre no es tecnológica</p>
+  <div class="ch-body">
+    <p>Hoy en muchas empresas, la conversación gira alrededor de la Inteligencia Artificial: qué herramienta usar, cuál es mejor, cuál conviene probar. Pero si somos honestos, el ruido no viene solo de ahí. <strong>La incomodidad real no es tecnológica. Es la sensación de no tener del todo claro qué hacer con todo esto.</strong></p>
+    <p>La IA no genera caos por sí sola. Lo que hace es poner en evidencia decisiones que ya no están tan claras como antes. La incertidumbre aparece en tres dimensiones:</p>
+    <div class="signals">
+      <p class="signals-title">Las tres dimensiones de la incertidumbre</p>
+      <ul>
+        <li><strong>Organizacional:</strong> ¿Esta tarea sigue teniendo sentido? ¿Este rol cambia? ¿Quién controla lo que hace la IA?</li>
+        <li><strong>Estratégica:</strong> ¿Dónde está hoy nuestro verdadero valor? No es una pregunta de sistemas; es una pregunta de negocio.</li>
+        <li><strong>Cultural:</strong> Miedo a no entender, a quedar atrás, a perder control. La resistencia no siempre es racional. Es humana.</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <p>"La IA no rompe la organización. La deja a la vista."</p>
+    </div>
+    <div class="exercise">
+      <p class="exercise-label">Micro-ejercicio (5–10 min)</p>
+      <p>Pensá en una iniciativa de IA actual o próxima. Respondé con honestidad:</p>
+      <p><em>¿El mayor problema es técnico… o es organizacional y cultural?</em></p>
+      <p>Si es lo segundo, no se arregla con más tecnología.</p>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>La incertidumbre no la genera la IA. La IA solo acelera y deja a la vista lo que ya estaba desordenado. El verdadero desafío es adaptar la empresa, las decisiones y la cultura a un mundo que ya cambió.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 4 -->
+<article class="chapter" id="ch4">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 04</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Fracaso</span>
+  </div>
+  <h2 class="ch-title">Por qué fracasan los proyectos tecnológicos</h2>
+  <p class="ch-subtitle">No falla la herramienta, falla la decisión</p>
+  <div class="ch-body">
+    <p>Existe una explicación muy repetida cuando un proyecto tecnológico no da resultados: "El sistema no era bueno." "El proveedor no cumplió." En la práctica, la causa más frecuente es otra. <strong>La mayoría de los proyectos fracasan antes de empezar, porque no nacen de una decisión estratégica clara.</strong></p>
+    <p>Cuando una implementación no funciona, casi siempre faltaron respuestas a preguntas básicas: ¿Qué problema real del negocio queremos resolver? ¿Qué proceso concreto debería cambiar? ¿Cómo vamos a saber si funcionó? Sin estas definiciones, la tecnología no ordena. Suma complejidad.</p>
+    <div class="signals">
+      <p class="signals-title">Señales de fracaso</p>
+      <ul>
+        <li>"Se implementó, pero nadie lo usa."</li>
+        <li>"Tenemos el sistema, pero seguimos con Excel."</li>
+        <li>"Ahora tardamos más que antes."</li>
+        <li>"No nos da la información que necesitamos."</li>
+      </ul>
+    </div>
+    <div class="checklist">
+      <p class="checklist-title">Checklist antes de implementar</p>
+      <ul>
+        <li>¿Cuál es el problema concreto del negocio que queremos resolver?</li>
+        <li>¿Qué proceso cambia a partir de esta implementación?</li>
+        <li>¿Cuáles son tres indicadores que nos dirán si funcionó?</li>
+        <li>¿Quién es el dueño del proceso que cambia? (no del software, del proceso)</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <p class="exercise-label">Micro-ejercicio (10 min)</p>
+      <p>Completá esta frase sin pensarlo demasiado:</p>
+      <p><em>"Esta herramienta existe para lograr X, y sabremos que funcionó cuando Y."</em></p>
+      <p>Si no podés completar X y Y en dos minutos, el problema no es técnico. Es estratégico.</p>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>Los proyectos no fracasan por la tecnología. Fracasan por falta de decisión, criterio y liderazgo. El rol del líder no es elegir herramientas. Es gobernar el para qué.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 5 -->
+<article class="chapter" id="ch5">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 05</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Mentalidad</span>
+  </div>
+  <h2 class="ch-title">Transformar no es comprar software</h2>
+  <p class="ch-subtitle">El cambio de mentalidad del líder</p>
+  <div class="ch-body">
+    <p>Comprar software es una acción. Transformar digitalmente es un proceso. Cuando un líder piensa en "comprar un sistema", suele enfocarse en funcionalidades, precio, proveedor y tiempos. Cuando piensa en "transformar", se enfoca en qué forma de trabajar quiere cambiar, qué decisiones quiere mejorar, qué resultado espera sostener en el tiempo.</p>
+    <div class="callout">
+      <p>"La transformación digital no empieza en la herramienta. Empieza en cómo se piensa el negocio."</p>
+    </div>
+    <div class="signals">
+      <p class="signals-title">Señales de que se confunde transformación con compra</p>
+      <ul>
+        <li>El proyecto se mide por si "el sistema está funcionando", no por el impacto logrado</li>
+        <li>Se habla mucho de la herramienta y poco del proceso</li>
+        <li>Los equipos sienten que "ahora tienen que adaptarse al sistema"</li>
+        <li>Se implementa algo nuevo, pero la forma de trabajar no cambia</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <p class="exercise-label">Micro-ejercicio (10 min)</p>
+      <p>Tomá una iniciativa digital actual y completá esta frase:</p>
+      <p><em>"Esta iniciativa no existe para usar un software, existe para cambiar ______ y sabremos que funcionó cuando ______."</em></p>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>Comprar software es fácil. Transformar una empresa no. La diferencia no está en la tecnología. Está en cómo piensa el líder antes de decidir.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 6 -->
+<article class="chapter" id="ch6">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 06</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Resultados</span>
+  </div>
+  <h2 class="ch-title">Para qué implementar tecnología hoy</h2>
+  <p class="ch-subtitle">Resultados, no herramientas</p>
+  <div class="ch-body">
+    <p>La tecnología no genera valor por sí sola. El valor aparece cuando está alineada a un <strong>para qué claro</strong>, con expectativas realistas en el tiempo. Toda decisión tecnológica debería responder a una pregunta central: ¿qué resultado queremos lograr ahora, después y más adelante?</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <p class="timeline-period">Corto plazo · 0–6 meses</p>
+        <p class="timeline-title">Alivio operativo</p>
+        <p class="timeline-desc">Menos tareas manuales, menos errores, más orden en la información, ahorro de tiempo en procesos cotidianos.</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-period">Mediano plazo · 6–18 meses</p>
+        <p class="timeline-title">Mejor toma de decisiones</p>
+        <p class="timeline-desc">Información más confiable, indicadores claros, decisiones más rápidas. La empresa empieza a gestionar con datos.</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-period">Largo plazo · 18 meses+</p>
+        <p class="timeline-title">Ventaja competitiva</p>
+        <p class="timeline-desc">Nuevos modelos de negocio, mejores experiencias para clientes, capacidad de adaptarse más rápido que la competencia.</p>
+      </div>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>La tecnología no se implementa para "modernizar". Se implementa para lograr resultados en el tiempo. Sin para qué claro, no hay impacto.</p>
+    </div>
+  </div>
+</article>
+
+<!-- DIVIDER PART 2 -->
+<div class="part-divider" id="ch7">
+  <div class="part-divider-num">II</div>
+  <p class="part-divider-title">El mapa antes del camino</p>
+  <p class="part-divider-desc">Cápsulas 7 a 8 — Cómo comenzar una transformación sin perderse en el camino</p>
+</div>
+
+<!-- CHAPTER 7–8 -->
+<article class="chapter">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsulas 07–08</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Diagnóstico</span>
+  </div>
+  <h2 class="ch-title">Cómo empezar una transformación digital</h2>
+  <p class="ch-subtitle">Antes del camino, el mapa</p>
+  <div class="ch-body">
+    <p>Cuando una empresa decide "transformarse", aparece una ansiedad natural por hacer algo rápido. Y lo primero que surge en la conversación son las herramientas. Pero en la práctica, la mayoría de los problemas no se deben a falta de tecnología. <strong>Se deben a falta de diagnóstico.</strong></p>
+    <div class="callout">
+      <p>"¿En qué punto real estamos hoy como organización? Sin esa respuesta, cualquier plan es una apuesta a ciegas."</p>
+    </div>
+    <p>Uno de los primeros obstáculos para armar un plan es la confusión conceptual. En muchas empresas: se llama "transformación" a automatizar una tarea; se llama "digitalización" a escanear papeles. Cuando todo parece lo mismo, no se puede priorizar. Y sin prioridades, no hay plan.</p>
+    <div class="signals">
+      <p class="signals-title">Señales de que se avanza sin plan</p>
+      <ul>
+        <li>Se habla de IA sin procesos claros detrás</li>
+        <li>Se automatiza algo que nadie puede explicar bien</li>
+        <li>Se invierte en tecnología, pero no se ve impacto</li>
+        <li>La dirección siente que "se gasta mucho y rinde poco"</li>
+      </ul>
+    </div>
+    <div class="checklist">
+      <p class="checklist-title">Checklist para estructurar un primer plan</p>
+      <ul>
+        <li>¿Tenemos claro nuestro punto de partida real?</li>
+        <li>¿Qué problemas son estructurales y cuáles son operativos?</li>
+        <li>¿Qué cambios puede absorber hoy la organización sin romperse?</li>
+      </ul>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>La transformación digital no empieza con herramientas. Empieza con claridad. Un buen mapa no hace que el camino sea más corto, pero evita perderse. Y en transformación, perderse suele costar más que avanzar despacio.</p>
+    </div>
+  </div>
+</article>
+
+<!-- DIVIDER PART 3 -->
+<div class="part-divider">
+  <div class="part-divider-num">III</div>
+  <p class="part-divider-title">Los cuatro niveles de madurez</p>
+  <p class="part-divider-desc">Cápsulas 9 a 12 — Sistematizar, Digitalizar, Automatizar, Transformar</p>
+</div>
+
+<!-- CHAPTER 9 -->
+<article class="chapter" id="ch9">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 09</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Nivel 1</span>
+  </div>
+  <h2 class="ch-title">Sistematizar</h2>
+  <p class="ch-subtitle">Ordenar antes de digitalizar</p>
+  <div class="ch-body">
+    <p>Sistematizar no es usar tecnología. Sistematizar es poner orden. Es lograr que una tarea, un proceso o una decisión se haga siempre de la misma manera, no dependa de una persona puntual, y tenga reglas claras y repetibles.</p>
+    <p>En muchas empresas, los procesos viven en la cabeza de las personas. Cuando eso pasa, la organización funciona… hasta que deja de hacerlo. Sistematizar busca algo simple pero poderoso: <strong>que el trabajo tenga una lógica común, compartida y previsible.</strong></p>
+    <div class="signals">
+      <p class="signals-title">Señales de que la empresa no está sistematizada</p>
+      <ul>
+        <li>"Cada uno lo hace a su manera"</li>
+        <li>"Depende de quién esté"</li>
+        <li>"Si falta tal persona, esto no sale"</li>
+      </ul>
+    </div>
+    <div class="checklist">
+      <p class="checklist-title">¿Está sistematizado el proceso?</p>
+      <ul>
+        <li>¿Dos personas distintas lo harían igual?</li>
+        <li>¿Está claro el inicio y el fin?</li>
+        <li>¿Se conocen los criterios de decisión?</li>
+        <li>¿El resultado esperado es explícito?</li>
+      </ul>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>La sistematización es el cimiento de toda madurez digital. Sin sistema, la tecnología amplifica el caos. Con sistema, la tecnología empieza a tener sentido.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 10 -->
+<article class="chapter" id="ch10">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 10</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Nivel 2</span>
+  </div>
+  <h2 class="ch-title">Digitalización</h2>
+  <p class="ch-subtitle">La información como activo</p>
+  <div class="ch-body">
+    <p>Muchas empresas creen que digitalizar es "pasar todo a la computadora". Eso es apenas el comienzo. <strong>Digitalizar no es acumular archivos. Digitalizar es mejorar cómo la empresa usa la información para operar y decidir.</strong></p>
+    <p>Hay que distinguir dos conceptos que no son lo mismo. La <em>digitación</em> consiste en trasladar información del papel a la computadora: escanear facturas, pasar registros a Excel. El formato cambia, pero la forma de trabajar no. La <em>digitalización</em> va un paso más allá: usar tecnología para que la información se conecte entre áreas, fluya sin depender de personas, llegue a tiempo y sirva para decidir mejor.</p>
+    <div class="callout">
+      <p>"Más información no es mejor información. La clave es la información correcta, en el momento correcto."</p>
+    </div>
+    <div class="exercise">
+      <p class="exercise-label">Micro-ejercicio (10 min)</p>
+      <p>Listá 5 decisiones clave del negocio (precios, inversión, contratación, prioridades comerciales). Para cada una, respondé:</p>
+      <p>¿Qué datos necesita esta decisión? ¿Existen hoy? ¿Llegan a tiempo?</p>
+      <p>Si no existen o llegan tarde, ese es el problema real a resolver.</p>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>Digitalizar es usar la información para decidir mejor. Cuando los datos se conectan con la acción, la tecnología empieza a generar valor real.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 11 -->
+<article class="chapter" id="ch11">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 11</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Nivel 3</span>
+  </div>
+  <h2 class="ch-title">Automatización</h2>
+  <p class="ch-subtitle">Velocidad con sentido</p>
+  <div class="ch-body">
+    <p>La automatización no mejora por sí sola lo que una empresa hace. Solo ejecuta más rápido lo que ya existe. Por eso, automatizar no es una decisión neutra: si el proceso está bien diseñado, la automatización libera tiempo y reduce errores; si el proceso es confuso, <strong>la automatización multiplica el problema.</strong></p>
+    <div class="callout">
+      <p>"No se automatizan problemas. Se automatizan tareas bien pensadas."</p>
+    </div>
+    <div class="signals">
+      <p class="signals-title">Señales de automatización mal aplicada</p>
+      <ul>
+        <li>Automatizaciones que nadie entiende cómo funcionan</li>
+        <li>Errores que antes ocurrían poco… y ahora ocurren todo el tiempo</li>
+        <li>Equipos que "rodean" el sistema con planillas paralelas o pasos manuales</li>
+        <li>Sensación de que "antes era más simple"</li>
+      </ul>
+    </div>
+    <div class="checklist">
+      <p class="checklist-title">Checklist para decidir qué automatizar</p>
+      <ul>
+        <li>¿La tarea es repetitiva y previsible?</li>
+        <li>¿Las reglas están claras?</li>
+        <li>¿El dato de entrada es confiable?</li>
+        <li>¿La automatización libera tiempo para tareas de mayor valor?</li>
+      </ul>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>Automatizar acelera. Pero la velocidad sin sentido genera caos más rápido. La automatización funciona solo cuando hay orden y buena información. Primero claridad. Después velocidad.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 12 -->
+<article class="chapter" id="ch12">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 12</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Nivel 4</span>
+  </div>
+  <h2 class="ch-title">Transformación Digital</h2>
+  <p class="ch-subtitle">Cuando cambia el negocio, no solo la operación</p>
+  <div class="ch-body">
+    <p>Hasta acá, la tecnología ayudó a ordenar, digitalizar y automatizar lo que la empresa ya hacía. En este nivel pasa algo distinto. La tecnología deja de mejorar cómo funciona el negocio y empieza a cuestionar <strong>qué negocio estamos teniendo.</strong></p>
+    <p>En los niveles anteriores, las preguntas eran operativas: ¿cómo hacemos esto más rápido? ¿cómo reducimos errores? En la transformación digital, las preguntas suben de nivel: ¿qué deberíamos ofrecer hoy si empezáramos de cero? ¿cómo quiere interactuar el cliente con nosotros? ¿qué modelo de negocio es sostenible en un entorno digital?</p>
+    <div class="callout">
+      <p>"Estas preguntas no se responden desde IT. Se responden desde la conducción."</p>
+    </div>
+    <div class="exercise">
+      <p class="exercise-label">Micro-ejercicio (10 min)</p>
+      <p>Describí tu empresa como si la crearas hoy, desde cero: ¿qué problema resolvería? ¿cómo cobraría? ¿cómo se relacionaría con el cliente?</p>
+      <p>Después, compará esa versión con la empresa actual. La distancia entre ambas muestra el tamaño real del desafío.</p>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>La transformación digital no se instala. No se compra. No se delega. Se lidera. Y empieza cuando el liderazgo se anima a repensar el negocio, no solo a optimizar lo que ya existe.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 13 -->
+<article class="chapter" id="ch13">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 13</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Impacto</span>
+  </div>
+  <h2 class="ch-title">Impacto real de la transformación digital</h2>
+  <p class="ch-subtitle">Cuando la tecnología cambia cómo opera, decide y crea valor la empresa</p>
+  <div class="ch-body">
+    <p>La transformación digital no impacta en un solo lugar. Cuando está bien encarada, atraviesa toda la empresa. Por eso, reducirla a "sistemas" o "eficiencia" es quedarse corto. El impacto real es estructural.</p>
+    <div class="signals">
+      <p class="signals-title">Las cinco dimensiones del impacto</p>
+      <ul>
+        <li><strong>Operaciones:</strong> Crecer sin romper la operación. El sistema escala mejor que el esfuerzo humano.</li>
+        <li><strong>Información:</strong> De intuición a criterio. Los datos no reemplazan al líder; lo hacen más certero.</li>
+        <li><strong>Cliente:</strong> De atender pedidos a diseñar experiencias. La relación pasa de improvisada a intencional.</li>
+        <li><strong>Talento:</strong> La tecnología elimina tareas repetitivas, no personas. Libera tiempo cognitivo para analizar y decidir mejor.</li>
+        <li><strong>Modelo de negocio:</strong> Aparecen nuevas formas de vender, cobrar, escalar y relacionarse con el cliente.</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <p>"La tecnología amplifica lo que existe. Si no hay criterio, amplifica el desorden."</p>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave</p>
+      <p>La transformación digital es rediseñar cómo la empresa opera, decide, se vincula, crea valor y se sostiene en el tiempo. La tecnología no hace la transformación. La habilita.</p>
+    </div>
+  </div>
+</article>
+
+<!-- CHAPTER 14 -->
+<article class="chapter" id="ch14">
+  <div class="ch-eyebrow">
+    <span class="ch-num">Cápsula 14</span>
+    <div class="ch-rule"></div>
+    <span class="ch-tag">Cierre</span>
+  </div>
+  <h2 class="ch-title">La tecnología como espejo del liderazgo</h2>
+  <p class="ch-subtitle">Gobernar en un mundo que no espera</p>
+  <div class="ch-body">
+    <p>Después de atravesar todos estos conceptos, una conclusión se vuelve inevitable: la tecnología no cambia a las empresas. <strong>Expone cómo están pensadas y conducidas.</strong> No ordena lo que está desordenado. No compensa lo que no se decidió. Amplifica lo que ya existe.</p>
+    <p>Durante años fue posible crecer apoyándose en experiencia, intuición y esfuerzo humano. Ese modelo funcionaba porque el entorno era más estable. Hoy el contexto es otro. Todo cambia al mismo tiempo: la forma de trabajar, la relación con los clientes, los modelos de negocio, las expectativas, la velocidad de decisión.</p>
+    <div class="callout">
+      <p>"El problema no es 'tener o no tecnología'. El problema es no tener claridad sobre qué problema se quiere resolver."</p>
+    </div>
+    <div class="signals">
+      <p class="signals-title">Señales de falta de conducción</p>
+      <ul>
+        <li>Mucha inversión tecnológica y poco impacto real</li>
+        <li>Equipos cansados, pero no necesariamente más productivos</li>
+        <li>Información disponible, pero decisiones tardías</li>
+        <li>Herramientas nuevas que conviven con viejos hábitos</li>
+      </ul>
+    </div>
+    <div class="exercise">
+      <p class="exercise-label">Reflexión final</p>
+      <p>Completá esta frase con honestidad:</p>
+      <p><em>"La tecnología en nuestra empresa existe para ________, y sabremos que funciona cuando ________."</em></p>
+      <p>Si cuesta completarla, todavía no es un problema de herramientas.</p>
+    </div>
+    <div class="key-idea">
+      <p class="key-idea-label">Idea clave final</p>
+      <p>La tecnología no se instala. No se compra. No se improvisa. Se conduce. Y en el contexto actual, la conducción no se mide por saber de tecnología, sino por tener claridad para decidir en un mundo que ya no espera.</p>
+    </div>
+  </div>
+</article>
+
+<!-- FOOTER -->
+<footer class="ebook-footer">
+  <strong>Tecnología & Liderazgo Estratégico</strong>
+  Módulo Introductorio — 14 Cápsulas · 2025
+</footer>
+
+<script>
+  // Smooth scroll
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Intersection Observer for fade-in
+  const chapters = document.querySelectorAll('.chapter');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+
+  chapters.forEach(ch => observer.observe(ch));
+
+  // Nav dots
+  const sections = ['section-cover','ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch9','ch10','ch11','ch12','ch13','ch14'];
+  const navDots = document.getElementById('navDots');
+
+  sections.forEach((id, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    dot.title = `Sección ${i+1}`;
+    dot.onclick = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    navDots.appendChild(dot);
+  });
+
+  const dotEls = navDots.querySelectorAll('.nav-dot');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = sections.indexOf(e.target.id);
+        dotEls.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) sectionObserver.observe(el);
+  });
+</script>
+</body>
+</html>
